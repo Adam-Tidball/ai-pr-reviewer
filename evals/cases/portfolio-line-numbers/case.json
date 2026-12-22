@@ -1,0 +1,13 @@
+{
+  "title": "Keep the Claude token out of reach of a review",
+  "body": "Claude could use tools in the job that holds its token while reading comments that anyone can post. Now Claude gets the pull request as text and has no tools, and a separate job without the token posts the review.",
+  "source": "Adam-Tidball/portfolio pull request 15, before the fix in 68535ae. The live reviewer found this one, so it favors the reviewer.",
+  "problem": {
+    "kind": "bug",
+    "severity": "medium",
+    "path": ".github/workflows/review.yml",
+    "lines": [66, 70],
+    "what": "Git adds a line that says \"\\ No newline at end of file\" to some patches. The awk script does not skip it, so it gets a line number and pushes later line numbers in that hunk one too high. Comments then land on the wrong line."
+  },
+  "approved": false
+}
