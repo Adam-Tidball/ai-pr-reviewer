@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from reviewer import github
-from reviewer.claude import ClaudeError
+from reviewer.claude import ClaudeError, read_events
 from reviewer.render import number_lines, render
 from reviewer.review import MAX_COMMENTS, parse
 
@@ -33,6 +33,24 @@ class Render(unittest.TestCase):
         text = render(pull(files=files))
         self.assertNotIn("package-lock.json", text)
         self.assertNotIn("logo.png", text)
+
+
+class ReadEvents(unittest.TestCase):
+    limits = {"five_hour": {"utilization": 0.09, "resetsAt": 1}}
+
+    def events(self, **result):
+        return "\n".join([json.dumps({"type": "system"}), "not json",
+                          json.dumps({"type": "rate_limit_event", "rate_limit_info": {"unifiedWindows": self.limits}}),
+                          json.dumps({"type": "result", "result": "ok", "total_cost_usd": 0.02, **result})])
+
+    def test_reads_the_answer_cost_and_limits(self):
+        reply = read_events(self.events())
+        self.assertEqual((reply.text, reply.cost, reply.limits), ("ok", 0.02, self.limits))
+
+    def test_a_failed_call_is_an_error(self):
+        for output, code in ((self.events(is_error=True), 0), (self.events(), 1), ("", 0)):
+            with self.subTest(output=output, code=code), self.assertRaises(ClaudeError):
+                read_events(output, code)
 
 
 class Parse(unittest.TestCase):

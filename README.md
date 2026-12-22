@@ -27,6 +27,7 @@ A run that fails, for example on a usage limit, is reported as an error and trie
 - Evals run only when someone adds the `eval` label to a pull request.
 - Results are saved for each version of the reviewer and of each case, so nothing is paid for twice.
 - The gate and the tests only read files. They never call Claude.
+- Every run adds its cost, and how many percentage points of the plan's limits it used, to [usage.json](evals/results/usage.json). Anything else using the plan at the same time is counted too.
 
 ## Running it
 

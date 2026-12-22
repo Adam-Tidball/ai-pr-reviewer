@@ -38,8 +38,8 @@ def parse(answer):
 
 
 def review(pull):
-    answer, cost = ask(config()["model"], (HERE / "prompt.md").read_text(), render(pull))
-    return parse(answer), cost
+    reply = ask(config()["model"], (HERE / "prompt.md").read_text(), render(pull))
+    return parse(reply.text), reply.cost
 
 
 def main():

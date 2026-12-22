@@ -24,12 +24,12 @@ def judge(problem, comments):
     """Returns whether any comment describes the problem, and what asking cost."""
     question = json.dumps({"known_problem": problem["what"],
                            "comments": {n: c["body"] for n, c in enumerate(comments, 1)}})
-    answer, cost = ask(JUDGE_MODEL, (HERE / "judge.md").read_text(), question)
-    result = read_json(answer)
+    reply = ask(JUDGE_MODEL, (HERE / "judge.md").read_text(), question)
+    result = read_json(reply.text)
     matches = result.get("matches") if isinstance(result, dict) else None
     if not isinstance(matches, list) or any(m not in range(1, len(comments) + 1) for m in matches):
         raise ClaudeError("the judge did not answer in the expected format")
-    return bool(matches), cost
+    return bool(matches), reply.cost
 
 
 def grade(case, comments, judge=judge):
