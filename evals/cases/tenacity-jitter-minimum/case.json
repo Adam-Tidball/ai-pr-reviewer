@@ -1,0 +1,16 @@
+{
+  "title": "Follow the Full Jitter algorithm exactly",
+  "body": "The blog post linked in the docstring picks a random time between 0 and the exponential limit. This does the same.",
+  "source": "Tenacity (Apache 2.0, see LICENSE), the fix released in 9.0.0, reversed.",
+  "problem": {
+    "kind": "bug",
+    "severity": "medium",
+    "path": "tenacity/wait.py",
+    "lines": [
+      200,
+      200
+    ],
+    "what": "wait_random_exponential inherits a min setting from wait_exponential, and it is now ignored: the wait can be shorter than the minimum the caller asked for."
+  },
+  "approved": false
+}

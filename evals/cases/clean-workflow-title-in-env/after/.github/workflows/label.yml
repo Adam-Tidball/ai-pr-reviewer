@@ -1,0 +1,29 @@
+name: Label
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  label:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      TITLE: ${{ github.event.pull_request.title }}
+    steps:
+      - run: |
+          case "$TITLE" in
+            fix:*) label=bug ;;
+            feat:*) label=enhancement ;;
+            docs:*) label=documentation ;;
+            *) echo "No known prefix."; exit 0 ;;
+          esac
+          gh api "repos/$GH_REPO/issues/$PR/labels" -f "labels[]=$label"

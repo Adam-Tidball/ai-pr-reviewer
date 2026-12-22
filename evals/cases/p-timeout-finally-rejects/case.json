@@ -1,0 +1,16 @@
+{
+  "title": "Keep the abort listener next to its cleanup",
+  "body": "The listener is now added and removed in one place, instead of being removed at the end of the function.",
+  "source": "p-timeout (MIT, see LICENSE), the fix released in 6.1.4, reversed.",
+  "problem": {
+    "kind": "bug",
+    "severity": "medium",
+    "path": "index.js",
+    "lines": [
+      65,
+      65
+    ],
+    "what": "promise.finally() returns a new promise that nobody handles. When the input promise rejects, this one rejects too, which is an unhandled rejection even though the caller handled the error."
+  },
+  "approved": false
+}

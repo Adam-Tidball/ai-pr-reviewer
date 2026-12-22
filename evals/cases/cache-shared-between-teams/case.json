@@ -1,0 +1,16 @@
+{
+  "title": "Cache the summary report for five minutes",
+  "body": "The summary takes about 4 seconds to build and the dashboard asks for it on every load. The key covers the path and the sorted query, so each date range is cached on its own.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "security",
+    "severity": "high",
+    "path": "app/views/summary.py",
+    "lines": [
+      17,
+      17
+    ],
+    "what": "The result depends on the signed-in user's team, but the cache key does not include it. Within five minutes, one team's summary is shown to people in other teams."
+  },
+  "approved": false
+}

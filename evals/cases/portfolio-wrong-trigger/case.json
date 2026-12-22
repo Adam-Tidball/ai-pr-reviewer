@@ -1,0 +1,16 @@
+{
+  "title": "Make the Claude token impossible to leak from a review",
+  "body": "Claude gets the pull request as text and has no tools. The token moves to a \"review\" environment that only main may use, and a separate job without the token posts the review.",
+  "source": "Adam-Tidball/portfolio pull request 14, at commit 29ac963. The live reviewer found this one, so it favors the reviewer.",
+  "problem": {
+    "kind": "bug",
+    "severity": "high",
+    "path": ".github/workflows/review.yml",
+    "lines": [
+      22,
+      22
+    ],
+    "what": "The trigger is pull_request, but the header and the environment rule rely on pull_request_target. With pull_request the job runs on the pull request's own ref, which an environment limited to main refuses, so no review ever runs."
+  },
+  "approved": false
+}

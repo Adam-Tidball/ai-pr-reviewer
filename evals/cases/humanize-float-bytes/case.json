@@ -1,0 +1,16 @@
+{
+  "title": "Drop int() around byte counts",
+  "body": "Byte counts are whole numbers already.",
+  "source": "humanize (MIT, see LICENSE), the fix released in 4.12.1, reversed.",
+  "problem": {
+    "kind": "bug",
+    "severity": "low",
+    "path": "src/humanize/filesize.py",
+    "lines": [
+      97,
+      97
+    ],
+    "what": "bytes_ is a float when the value is a string or a float, so naturalsize('300') now gives '300.0 Bytes' instead of '300 Bytes'."
+  },
+  "approved": false
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Load the dashboard data in parallel",
+  "body": "The three requests do not depend on each other, so they now run at the same time. News is optional: the page still loads without it.",
+  "source": "Written for this dataset. The calls have no await of their own, which is right inside Promise.all.",
+  "problem": null,
+  "approved": false
+}

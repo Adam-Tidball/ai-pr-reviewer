@@ -1,0 +1,16 @@
+{
+  "title": "Delete uploads together with old sessions",
+  "body": "Old sessions left their uploads behind. This goes through them in pages of 500, so a large backlog does not have to fit in memory, and commits after each page.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "bug",
+    "severity": "medium",
+    "path": "store/cleanup.py",
+    "lines": [
+      18,
+      29
+    ],
+    "what": "Each page is deleted before the next is read, and the offset still moves forward by 500. The remaining rows have shifted up, so every second page is skipped and about half of a large backlog is left."
+  },
+  "approved": false
+}

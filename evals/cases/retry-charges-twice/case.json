@@ -1,0 +1,16 @@
+{
+  "title": "Retry charges when the payment service times out",
+  "body": "About 1 in 500 charges fails with a timeout or a 5xx answer. These are now tried up to three times with a growing wait. Declined cards still fail at once.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "bug",
+    "severity": "high",
+    "path": "src/payments/charge.ts",
+    "lines": [
+      18,
+      18
+    ],
+    "what": "Each attempt gets a new idempotency key. If a charge went through but the answer timed out, the retry is seen as a new charge and the customer pays twice."
+  },
+  "approved": false
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Make unit lookup shorter",
+  "body": "Looks the unit up directly, and falls back to the singular form.",
+  "source": "parse-duration (MIT, see LICENSE), the fix released in 1.1.2, reversed.",
+  "problem": {
+    "kind": "bug",
+    "severity": "low",
+    "path": "index.js",
+    "lines": [
+      73,
+      73
+    ],
+    "what": "parse is a function, so parse[units] also finds inherited names such as 'constructor'. Text like '5 constructor' now gives NaN instead of being ignored."
+  },
+  "approved": false
+}

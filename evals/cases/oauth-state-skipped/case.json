@@ -1,0 +1,16 @@
+{
+  "title": "Handle cancelled and failed sign-ins",
+  "body": "People who press Cancel at the provider saw an error page. They now go back to the welcome page, and so do people whose sign-in fails. Both cases are logged.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "security",
+    "severity": "high",
+    "path": "app/auth.py",
+    "lines": [
+      25,
+      25
+    ],
+    "what": "The state check is skipped when the session has no oauth_state. An attacker can send someone a callback link with the attacker's code, and the person is signed in to the attacker's account (login CSRF)."
+  },
+  "approved": false
+}

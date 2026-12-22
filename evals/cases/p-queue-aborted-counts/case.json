@@ -1,0 +1,16 @@
+{
+  "title": "Count a task as soon as it starts",
+  "body": "Moves the interval count next to the pending count, so both change in one place.",
+  "source": "p-queue (MIT, see LICENSE), the fix released in 8.1.1, reversed. This is the compiled file from the package.",
+  "problem": {
+    "kind": "bug",
+    "severity": "medium",
+    "path": "dist/index.js",
+    "lines": [
+      220,
+      222
+    ],
+    "what": "A task whose signal is already aborted never runs, but now it still counts toward intervalCap. Aborted tasks use up the rate limit and delay real ones."
+  },
+  "approved": false
+}

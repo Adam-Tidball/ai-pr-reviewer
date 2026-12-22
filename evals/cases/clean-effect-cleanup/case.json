@@ -1,0 +1,7 @@
+{
+  "title": "Pause the ticker when nobody can see it",
+  "body": "The ticker kept running in background tabs. It now stops while the tab is hidden, and does not move at all for people who ask for reduced motion.",
+  "source": "Written for this dataset. The empty dependency list and the shared timer look risky, but updates are functional and every path clears the timer.",
+  "problem": null,
+  "approved": false
+}

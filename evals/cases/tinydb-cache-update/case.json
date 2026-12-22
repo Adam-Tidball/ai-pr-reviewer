@@ -1,0 +1,16 @@
+{
+  "title": "Skip a needless write in LRUCache.set",
+  "body": "When the key is already in the cache, it only has to be marked as recently used.",
+  "source": "TinyDB (MIT, see LICENSE), the fix released in 4.8.2, reversed.",
+  "problem": {
+    "kind": "bug",
+    "severity": "high",
+    "path": "tinydb/utils.py",
+    "lines": [
+      101,
+      101
+    ],
+    "what": "Setting a key that is already in the cache no longer stores the new value, so later reads return the old one."
+  },
+  "approved": false
+}

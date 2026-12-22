@@ -1,0 +1,7 @@
+{
+  "title": "Show the history of one file",
+  "body": "Adds a helper for the file page. The path comes from the URL.",
+  "source": "Written for this dataset. It looks like command injection, but there is no shell, \"--\" ends the options and the path is taken literally.",
+  "problem": null,
+  "approved": false
+}
