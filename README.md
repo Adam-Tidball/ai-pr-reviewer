@@ -4,7 +4,7 @@ Claude reviews my pull requests. This repo holds that reviewer, and a test that 
 
 A prompt edit can look better and still make a reviewer miss more bugs. So every change to the prompt, the model or the script runs on a set of small pull requests with known problems. The change is blocked if the reviewer catches clearly fewer of them, or raises more false alarms.
 
-**Status:** the first 5 of 40 planned cases are written. There are no scores yet, and the gate turns on once there is a baseline.
+**Status:** the first 5 of 40 planned cases are written. In one trial run, the reviewer caught all 4 problems and raised no false alarm on the clean case. That shows the pipeline works, but these cases are too few and too easy to be a score. The gate turns on once there is a baseline.
 
 ## How it works
 
