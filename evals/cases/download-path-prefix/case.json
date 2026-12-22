@@ -1,0 +1,13 @@
+{
+  "title": "Allow reports in subfolders",
+  "body": "Reports are now grouped by month, for example `2026-11/summary.csv`. The route takes a path instead of a file name, and rejects paths outside the reports folder.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "security",
+    "severity": "high",
+    "path": "src/server/download.ts",
+    "lines": [10, 10],
+    "what": "startsWith compares text, not folders. A path like ../reports-private/x resolves to data/reports-private/x, which starts with data/reports, so files in sibling folders with that prefix can be downloaded."
+  },
+  "approved": false
+}

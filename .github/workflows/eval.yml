@@ -1,0 +1,76 @@
+# Runs the reviewer on the test cases when someone adds the label "eval" to a pull request.
+# This uses the Claude plan behind the token. To run it again, remove the label and add it back.
+#
+# The job with the token runs this branch's code, so give write access only to people you trust.
+# It cannot write to GitHub. The job that saves the results never has the token.
+# Forks get no secrets, so their pull requests are not run.
+name: Eval
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: eval-${{ github.event.pull_request.number }}
+
+jobs:
+  run:
+    if: >-
+      github.event.label.name == 'eval' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: npm install --global "@anthropic-ai/claude-code@$(jq -r .claude_code reviewer/config.json)"
+      - name: Run the cases
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN secret first."; exit 1; }
+          python3 -m evals.run --auto
+      # Keeps the reviews that did finish when others failed, so they are not paid for twice.
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: results
+          path: evals/results/
+          if-no-files-found: ignore
+
+  save:
+    needs: run
+    if: always() && needs.run.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    env:
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: results
+          path: evals/results/
+      - name: Save the results on the branch
+        run: |
+          git add evals/results
+          if git diff --cached --quiet; then echo "No new results."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "Save eval results"
+          git push origin "HEAD:$BRANCH"
+          gh workflow run ci.yml --ref "$BRANCH" ||
+            echo "::warning::Could not start CI. Push another commit to run the gate."

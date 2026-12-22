@@ -1,0 +1,31 @@
+name: Review a pull request
+description: Reads a pull request, asks Claude to review it, and returns the review as JSON without posting it
+inputs:
+  claude_token:
+    description: A token from `claude setup-token`. Without one, no review runs.
+    required: false
+outputs:
+  review:
+    description: The review as JSON, or empty if none ran
+    value: ${{ steps.review.outputs.review }}
+runs:
+  using: composite
+  steps:
+    - name: Read the pull request
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: python3 -m reviewer.github read "$RUNNER_TEMP/pull.json"
+    - name: Install Claude Code
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: npm install --global "@anthropic-ai/claude-code@$(jq -r .claude_code reviewer/config.json)"
+    - name: Review
+      id: review
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      env:
+        CLAUDE_CODE_OAUTH_TOKEN: ${{ inputs.claude_token }}
+      run: python3 -m reviewer.review "$RUNNER_TEMP/pull.json"

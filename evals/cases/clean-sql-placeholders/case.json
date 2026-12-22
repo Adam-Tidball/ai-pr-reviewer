@@ -1,0 +1,7 @@
+{
+  "title": "List orders by status",
+  "body": "Adds a query for orders that have any of the given statuses. `statuses` is a list from the fixed set in the admin page, so it is always short.",
+  "source": "Written for this dataset. It looks like SQL injection, but only question marks go into the query text and the values are bound.",
+  "problem": null,
+  "approved": false
+}
