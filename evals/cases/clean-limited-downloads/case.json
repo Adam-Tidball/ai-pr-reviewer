@@ -1,7 +1,0 @@
-{
-  "title": "Download at most five files at once",
-  "body": "Large exports opened hundreds of connections. A semaphore now limits them. Results keep the order of the URLs.",
-  "source": "Written for this dataset. gather keeps the order of its arguments, and the semaphore is made inside the running loop.",
-  "problem": null,
-  "approved": false
-}

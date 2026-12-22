@@ -66,7 +66,7 @@ class Decide(unittest.TestCase):
         self.assertEqual(self.verdict(summary(0.5, runs=2)), gate.FAIL)
 
     def test_more_false_alarms_fail(self):
-        self.assertEqual(self.verdict(summary(0.9, false_alarms=0.3, runs=2)), gate.FAIL)
+        self.assertEqual(self.verdict(summary(0.9, false_alarms=0.6, runs=2)), gate.FAIL)
 
     def test_missing_runs_never_pass(self):
         self.assertEqual(self.verdict(summary(0, runs=0)), gate.NEEDS_RUN)

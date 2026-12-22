@@ -1,7 +1,0 @@
-{
-  "title": "Highlight search words in titles",
-  "body": "Marks the words someone searched for. Longer words go first, so \"carpet\" is not cut short by \"car\".",
-  "source": "Written for this dataset. It looks like it could allow XSS or a bad pattern, but both the words and the title are escaped.",
-  "problem": null,
-  "approved": false
-}

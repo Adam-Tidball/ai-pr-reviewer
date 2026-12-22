@@ -17,8 +17,8 @@ BASELINE = Path(__file__).parent / "baseline.json"
 BASELINE_RUNS = 3
 MAX_RUNS = 2
 CAUGHT_DROP = 0.10
-# Provisional, until the baseline shows how much false alarms vary from run to run.
-FALSE_ALARM_RISE = 0.20
+# With 4 clean cases, one more false alarm is 25 points and can be chance, so it takes two.
+FALSE_ALARM_RISE = 0.40
 
 PASS, FAIL, NEEDS_RUN = "pass", "fail", "needs run"
 

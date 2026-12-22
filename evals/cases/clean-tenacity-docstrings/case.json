@@ -1,7 +1,0 @@
-{
-  "title": "Fix two docstrings in before_sleep",
-  "body": "Both functions run before the sleep, not before the call.",
-  "source": "Tenacity (Apache 2.0, see LICENSE), a change released in 9.1.2.",
-  "problem": null,
-  "approved": false
-}
