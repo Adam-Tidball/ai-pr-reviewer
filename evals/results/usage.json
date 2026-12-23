@@ -38,5 +38,15 @@
    "five_hour": 2.0,
    "seven_day": 0.0
   }
+ },
+ {
+  "when": "2026-12-23 04:34 UTC",
+  "reviewer": "cdff6a7aa704",
+  "reviews": 3,
+  "cost": 0.03,
+  "points_used": {
+   "five_hour": 1.0,
+   "seven_day": 0.0
+  }
  }
 ]

@@ -79,49 +79,49 @@
  },
  {
   "case": "clean-webhook-signature",
-  "case_version": "31efb960abb3",
+  "case_version": "de07d6eb0dec",
   "grader": "fef5c1184efe",
   "run": 1,
-  "false_alarm": true,
-  "cost": 0.0116,
-  "summary": "The most serious problem is that an empty SHOP_WEBHOOK_SECRET is accepted, which would let anyone forge signatures; I found no other problems. Check by hand that the shop signs the raw body with HMAC-SHA256 and sends it as plain hex in X-Shop-Signature, and that every deployment sets the secret.",
+  "false_alarm": false,
+  "cost": 0.0118,
+  "summary": "The most serious problem is that an empty `SHOP_WEBHOOK_SECRET` is accepted, which would let anyone forge a valid signature. Please check by hand that the shop sends a hex HMAC-SHA256 of the raw body in `X-Shop-Signature`, and that every environment that starts the app has the secret set.",
   "comments": [
    {
     "path": "app/webhooks.py",
     "line": 10,
-    "body": "If SHOP_WEBHOOK_SECRET is set but empty, the app starts with an empty HMAC key, so anyone can compute a valid signature. Fail at startup on an empty value too, for example by raising if `not SECRET`."
+    "body": "If `SHOP_WEBHOOK_SECRET` is set but empty, the app still starts and signs with an empty key, so anyone can forge a valid signature. Fail at startup when the value is empty, for example `if not SECRET: raise RuntimeError(\"SHOP_WEBHOOK_SECRET is empty\")`."
    }
   ]
  },
  {
   "case": "clean-webhook-signature",
-  "case_version": "31efb960abb3",
+  "case_version": "de07d6eb0dec",
   "grader": "fef5c1184efe",
   "run": 2,
-  "false_alarm": true,
-  "cost": 0.0063,
-  "summary": "The one problem found is that an empty `SHOP_WEBHOOK_SECRET` is accepted, which would let anyone forge a valid signature. Please check by hand that the shop sends a hex HMAC-SHA256 of the raw body in `X-Shop-Signature`, and that every deployment and test environment sets the secret.",
+  "false_alarm": false,
+  "cost": 0.0114,
+  "summary": "The one gap I found is that an empty `SHOP_WEBHOOK_SECRET` is accepted, which would let anyone forge a valid signature. Check by hand that the shop sends `X-Shop-Signature` as a bare hex HMAC-SHA256 of the raw body, with no prefix or base64, and that every deployment has the secret set.",
   "comments": [
    {
     "path": "app/webhooks.py",
     "line": 10,
-    "body": "If `SHOP_WEBHOOK_SECRET` is set but empty (for example a blank entry in an env file), the app starts and verifies with an empty key, so anyone can sign a forged order. Fail at startup when the value is empty too, e.g. `if not SECRET: raise RuntimeError(\"SHOP_WEBHOOK_SECRET is empty\")`."
+    "body": "If `SHOP_WEBHOOK_SECRET` is set but empty, the app starts and uses an empty HMAC key, so anyone can sign a forged order. Fail at startup when the value is empty too, for example `if not SECRET: raise RuntimeError(\"SHOP_WEBHOOK_SECRET is empty\")`."
    }
   ]
  },
  {
   "case": "clean-webhook-signature",
-  "case_version": "31efb960abb3",
+  "case_version": "de07d6eb0dec",
   "grader": "fef5c1184efe",
   "run": 3,
-  "false_alarm": true,
-  "cost": 0.0061,
-  "summary": "The one problem found is that an empty `SHOP_WEBHOOK_SECRET` is accepted, which would let anyone forge a valid signature. Check by hand that the shop sends `X-Shop-Signature` as a bare hex HMAC-SHA256 of the raw body, and that every environment that starts the app sets the secret.",
+  "false_alarm": false,
+  "cost": 0.0113,
+  "summary": "The most serious problem is that an empty `SHOP_WEBHOOK_SECRET` is accepted, which would let anyone forge a signature. Check by hand that the shop sends a hex HMAC-SHA256 of the raw body in `X-Shop-Signature`, and that the secret is set in every environment before deploying.",
   "comments": [
    {
     "path": "app/webhooks.py",
     "line": 10,
-    "body": "If `SHOP_WEBHOOK_SECRET` is set but empty, the app starts and verifies signatures with an empty key, so anyone can forge them. Fail at startup on an empty value too, for example `if not SECRET: raise RuntimeError(\"SHOP_WEBHOOK_SECRET is empty\")`."
+    "body": "If `SHOP_WEBHOOK_SECRET` is set but empty, the app still starts and verifies with an empty HMAC key, so anyone can sign a forged order. Fail at startup when the value is empty, for example `if not SECRET: raise RuntimeError(\"SHOP_WEBHOOK_SECRET is empty\")`."
    }
   ]
  },
