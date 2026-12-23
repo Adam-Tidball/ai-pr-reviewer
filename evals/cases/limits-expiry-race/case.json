@@ -12,5 +12,5 @@
     ],
     "what": "The cutoff is worked out before taking the lock, and there is an await in between. New events are added at the front of the list, so by the time it is cut, recent events can be dropped and the limiter allows too many requests."
   },
-  "approved": false
+  "approved": true
 }

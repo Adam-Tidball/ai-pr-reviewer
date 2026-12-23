@@ -9,5 +9,5 @@
     "lines": [66, 70],
     "what": "Git adds a line that says \"\\ No newline at end of file\" to some patches. The awk script does not skip it, so it gets a line number and pushes later line numbers in that hunk one too high. Comments then land on the wrong line."
   },
-  "approved": false
+  "approved": true
 }

@@ -15,5 +15,5 @@
     ],
     "what": "forEach does not wait for async callbacks. The rows are deleted and the email is sent while files are still being removed, and a failed removal is an unhandled rejection with nothing left to say which file it was."
   },
-  "approved": false
+  "approved": true
 }

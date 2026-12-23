@@ -3,5 +3,5 @@
   "body": "The loop returned after its first new letter, so only one uppercase form was added to each list.",
   "source": "python-slugify (MIT, see LICENSE), the fix released in 8.0.4.",
   "problem": null,
-  "approved": false
+  "approved": true
 }

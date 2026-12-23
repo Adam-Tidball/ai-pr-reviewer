@@ -12,5 +12,5 @@
     ],
     "what": "The comment says each pull request is reviewed once, but the trigger also starts a review when a pull request is reopened or marked ready."
   },
-  "approved": false
+  "approved": true
 }

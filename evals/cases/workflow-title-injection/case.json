@@ -12,5 +12,5 @@
     ],
     "what": "The pull request title is pasted into the shell script. Anyone can open a pull request with a title such as $(command), and it runs with a token that can write to pull requests once a maintainer comments /preview."
   },
-  "approved": false
+  "approved": true
 }
