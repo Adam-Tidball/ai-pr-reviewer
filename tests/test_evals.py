@@ -3,9 +3,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from evals import gate, grade, results, run
+from evals import gate, grade, results, run, usage
 from evals.cases import Case, load_all
-from reviewer.claude import ClaudeError
+from reviewer.claude import ClaudeError, Reply
 
 
 def case(name, clean=False, fair=()):
@@ -44,7 +44,7 @@ class Grade(unittest.TestCase):
 
     def test_a_malformed_judge_answer_is_an_error(self):
         for answer in ('{"matches": [2]}', '{"matches": true}', "[]", "yes"):
-            with self.subTest(answer), patch.object(grade, "ask", lambda *a: (answer, 0)), self.assertRaises(ClaudeError):
+            with self.subTest(answer), patch.object(grade, "ask", lambda *a: Reply(answer, 0, {})), self.assertRaises(ClaudeError):
                 grade.judge({"what": "x"}, [comment(1)])
 
 
@@ -124,6 +124,26 @@ class Run(unittest.TestCase):
         run.run([self.cases[0]], 1, "r1", self.fake())
         self.assertEqual(self.calls, [("a", 1)])
         self.assertEqual([row["case"] for row in results.load_rows("r1", self.root)], ["a", "b"])
+
+
+class Usage(unittest.TestCase):
+    before = {"five_hour": {"utilization": 0.29, "resetsAt": 1}, "seven_day": {"utilization": 0.1, "resetsAt": 9}}
+
+    def test_reports_the_change_in_points(self):
+        after = {"five_hour": {"utilization": 0.36, "resetsAt": 1}, "seven_day": {"utilization": 0.1, "resetsAt": 9}}
+        self.assertEqual(usage.points_used(self.before, after), {"five_hour": 7.0, "seven_day": 0.0})
+
+    def test_a_reset_or_a_missing_reading_is_unknown_not_zero(self):
+        after = {"five_hour": {"utilization": 0.02, "resetsAt": 2}}
+        self.assertEqual(usage.points_used(self.before, after), {"five_hour": None, "seven_day": None})
+
+    def test_keeps_a_running_total_without_saving_how_full_the_plan_is(self):
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / "usage.json"
+            usage.record("r1", 5, 0.11, self.before, self.before, log)
+            line = usage.record("r1", 5, 0.2, self.before, self.before, log)
+            self.assertIn("$0.31 for all runs", line)
+            self.assertNotIn("0.29", log.read_text())
 
 
 class Dataset(unittest.TestCase):
