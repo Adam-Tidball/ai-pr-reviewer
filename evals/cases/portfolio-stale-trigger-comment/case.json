@@ -1,0 +1,16 @@
+{
+  "title": "Check and review every pull request",
+  "body": "Adds a workflow where Claude reviews pull requests, using a token from `claude setup-token`. To keep it cheap it reviews when a pull request opens, not after every push.",
+  "source": "Adam-Tidball/portfolio pull request 12, at commit aab24d2. The live reviewer found this one, so it favors the reviewer.",
+  "problem": {
+    "kind": "clarity",
+    "severity": "low",
+    "path": ".github/workflows/review.yml",
+    "lines": [
+      1,
+      12
+    ],
+    "what": "The comment says each pull request is reviewed once, but the trigger also starts a review when a pull request is reopened or marked ready."
+  },
+  "approved": false
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Search while typing",
+  "body": "Suggestions now load 200 ms after the last key press, and the box says so when search is down.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "bug",
+    "severity": "medium",
+    "path": "src/components/SearchBox.tsx",
+    "lines": [
+      19,
+      27
+    ],
+    "what": "Clearing the timer does not stop a request that has already started. If an older request finishes after a newer one, or after the box is cleared, its results replace the right ones."
+  },
+  "approved": false
+}

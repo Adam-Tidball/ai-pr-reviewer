@@ -1,0 +1,16 @@
+{
+  "title": "Let billing staff edit draft invoices",
+  "body": "Adds `PATCH /invoices/:id` for the due date and the note. Only the billing role may use it, unknown fields are rejected, and only drafts can change.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "security",
+    "severity": "high",
+    "path": "src/routes/invoices.ts",
+    "lines": [
+      34,
+      35
+    ],
+    "what": "The update does not filter by orgId, as the other routes do. Someone with the billing role in one organization can change another organization's draft invoices if they know the id."
+  },
+  "approved": false
+}

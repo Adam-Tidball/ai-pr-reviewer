@@ -1,0 +1,16 @@
+{
+  "title": "Avoid repeated abort checks while waiting",
+  "body": "The signal was checked three times around the delay. The listener covers the wait, and the check after it covers the case with no delay.",
+  "source": "p-retry (MIT, see LICENSE), the fix released in 7.1.1, reversed.",
+  "problem": {
+    "kind": "bug",
+    "severity": "medium",
+    "path": "index.js",
+    "lines": [
+      125,
+      125
+    ],
+    "what": "If the signal is aborted during onFailedAttempt or shouldRetry, the listener is added too late and never fires. The abort is only noticed after the whole delay has passed."
+  },
+  "approved": false
+}

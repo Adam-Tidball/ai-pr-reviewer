@@ -1,0 +1,16 @@
+{
+  "title": "Hold the lock for less time when expiring events",
+  "body": "Finding the cutoff only reads the list, so it does not need the lock. Requests for the same key now wait less while old events are removed.",
+  "source": "limits (MIT, see LICENSE), the fix released in 5.3.0, reversed.",
+  "problem": {
+    "kind": "bug",
+    "severity": "high",
+    "path": "limits/aio/storage/memory.py",
+    "lines": [
+      68,
+      76
+    ],
+    "what": "The cutoff is worked out before taking the lock, and there is an await in between. New events are added at the front of the list, so by the time it is cut, recent events can be dropped and the limiter allows too many requests."
+  },
+  "approved": false
+}

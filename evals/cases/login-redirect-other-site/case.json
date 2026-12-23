@@ -1,0 +1,16 @@
+{
+  "title": "Return to the page you came from after login",
+  "body": "The login form now carries a `next` path, also after a wrong password. Full URLs are ignored so the link cannot lead to another site.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "security",
+    "severity": "medium",
+    "path": "app/api/login/route.ts",
+    "lines": [
+      6,
+      6
+    ],
+    "what": "A value such as //evil.example starts with a slash, but new URL() reads it as another host. A login link can send people to another site after they sign in."
+  },
+  "approved": false
+}

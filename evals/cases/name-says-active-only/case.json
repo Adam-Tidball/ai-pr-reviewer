@@ -1,0 +1,16 @@
+{
+  "title": "Show invited and suspended members on the team page",
+  "body": "Admins could not see who was invited or suspended. The team page now lists them with a badge. The team page is the only place that uses this query.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "clarity",
+    "severity": "medium",
+    "path": "src/data/members.ts",
+    "lines": [
+      3,
+      5
+    ],
+    "what": "getActiveMembers now also returns invited and suspended members. The next person to use it, for example to check access or count seats, would trust the name and be wrong."
+  },
+  "approved": false
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Deploy a preview when a maintainer comments /preview",
+  "body": "Comment `/preview` or `/preview some-name` on a pull request to deploy it. Only people with access to the repository can start it, and the name is reduced to letters, digits and dashes before it is used.",
+  "source": "Written for this dataset.",
+  "problem": {
+    "kind": "security",
+    "severity": "high",
+    "path": ".github/workflows/preview.yml",
+    "lines": [
+      48,
+      50
+    ],
+    "what": "The pull request title is pasted into the shell script. Anyone can open a pull request with a title such as $(command), and it runs with a token that can write to pull requests once a maintainer comments /preview."
+  },
+  "approved": false
+}
