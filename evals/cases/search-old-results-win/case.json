@@ -12,5 +12,5 @@
     ],
     "what": "Clearing the timer does not stop a request that has already started. If an older request finishes after a newer one, or after the box is cleared, its results replace the right ones."
   },
-  "approved": false
+  "approved": true
 }

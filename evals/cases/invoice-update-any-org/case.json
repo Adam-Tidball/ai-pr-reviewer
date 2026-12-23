@@ -12,5 +12,5 @@
     ],
     "what": "The update does not filter by orgId, as the other routes do. Someone with the billing role in one organization can change another organization's draft invoices if they know the id."
   },
-  "approved": false
+  "approved": true
 }

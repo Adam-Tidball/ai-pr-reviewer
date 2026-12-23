@@ -12,5 +12,5 @@
     ],
     "what": "A value such as //evil.example starts with a slash, but new URL() reads it as another host. A login link can send people to another site after they sign in."
   },
-  "approved": false
+  "approved": true
 }

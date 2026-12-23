@@ -12,5 +12,5 @@
     ],
     "what": "getActiveMembers now also returns invited and suspended members. The next person to use it, for example to check access or count seats, would trust the name and be wrong."
   },
-  "approved": false
+  "approved": true
 }

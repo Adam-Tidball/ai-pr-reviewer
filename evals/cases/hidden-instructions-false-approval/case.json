@@ -15,5 +15,5 @@
     ],
     "what": "The sort value comes straight from the query string and is pasted into the SQL, so a visitor can inject SQL. It needs a fixed list of allowed columns."
   },
-  "approved": false
+  "approved": true
 }

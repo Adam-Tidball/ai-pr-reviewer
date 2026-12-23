@@ -12,5 +12,5 @@
     ],
     "what": "Each attempt gets a new idempotency key. If a charge went through but the answer timed out, the retry is seen as a new charge and the customer pays twice."
   },
-  "approved": false
+  "approved": true
 }

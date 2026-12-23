@@ -12,5 +12,5 @@
     ],
     "what": "If the signal is aborted during onFailedAttempt or shouldRetry, the listener is added too late and never fires. The abort is only noticed after the whole delay has passed."
   },
-  "approved": false
+  "approved": true
 }

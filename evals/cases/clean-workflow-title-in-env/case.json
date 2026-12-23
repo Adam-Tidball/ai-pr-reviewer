@@ -3,5 +3,5 @@
   "body": "Adds a label from the prefix of the title, such as `fix:` or `docs:`. Titles without a known prefix get no label.",
   "source": "Written for this dataset. The title comes from the pull request, but it reaches the script as a quoted variable and is never run.",
   "problem": null,
-  "approved": false
+  "approved": true
 }

@@ -3,5 +3,15 @@
   "body": "Requests to `/webhooks/orders` are now rejected unless they carry a valid signature from the shop. The secret comes from the environment, and the app does not start without it.",
   "source": "Written for this dataset. The comparison is safe against timing, and the body is still readable after get_data.",
   "problem": null,
-  "approved": false
+  "fair": [
+    {
+      "path": "app/webhooks.py",
+      "lines": [
+        10,
+        10
+      ],
+      "what": "An empty secret is accepted, so anyone could sign a request."
+    }
+  ],
+  "approved": true
 }
