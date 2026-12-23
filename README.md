@@ -4,7 +4,7 @@ Claude reviews my pull requests. This repo holds that reviewer, and a test that 
 
 A prompt edit can look better and still make a reviewer miss more bugs. So every change to the prompt, the model or the script runs on a set of small pull requests with known problems. The change is blocked if the reviewer catches clearly fewer of them, or raises more false alarms.
 
-**Status:** the set has 16 cases, 12 with a known problem and 4 clean. They are waiting for a person to check them, and the gate turns on once there is a baseline. They were picked from 40 after one run of all 40, where the reviewer caught 29 of 30 problems and commented on 2 of 10 clean cases. The cases that were cut are in the history of [pull request 3](https://github.com/Adam-Tidball/ai-pr-reviewer/pull/3).
+**Status:** the set has 16 cases, 12 with a known problem and 4 clean. The baseline is provisional, and the gate stays closed, until a person has approved every answer. They were picked from 40 after one run of all 40, where the reviewer caught 29 of 30 problems and commented on 2 of 10 clean cases. The cases that were cut are in the history of [pull request 3](https://github.com/Adam-Tidball/ai-pr-reviewer/pull/3).
 
 ## How it works
 
